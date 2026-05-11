@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Critical Route Recovery | Level 5</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-level5: #ff3e3e;
+            --primary-level5: #ff3e3e;
+        }
+        .graph-container {
+            position: relative;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 62, 62, 0.2);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .node {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-header);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .node:hover {
+            border-color: var(--accent-level5);
+            box-shadow: 0 0 15px rgba(255, 62, 62, 0.3);
+        }
+        .node.selected {
+            background: var(--accent-level5);
+            border-color: var(--accent-level5);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 62, 62, 0.5);
+        }
+        .node.source { border-color: #00f2ff; }
+        .node.destination { border-color: #ffae00; }
+        
+        .edge {
+            position: absolute;
+            background: rgba(255, 62, 62, 0.1);
+            height: 2px;
+            transform-origin: left center;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .edge.active {
+            background: var(--accent-level5);
+            box-shadow: 0 0 10px var(--accent-level5);
+            opacity: 1;
+        }
+        .edge-label {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            background: var(--bg-color);
+            padding: 2px 4px;
+            border-radius: 2px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .matrix-table-mini {
+            width: 100%;
+            font-size: 0.7rem;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+        }
+        .matrix-table-mini th, .matrix-table-mini td {
+            border: 1px solid var(--border);
+            padding: 4px;
+            text-align: center;
+        }
+        .matrix-table-mini th { background: rgba(255, 62, 62, 0.1); color: var(--accent-level5); }
+
+        .path-display {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .path-node {
+            background: rgba(255, 62, 62, 0.1);
+            border: 1px solid var(--accent-level5);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-family: var(--font-header);
+            font-size: 0.8rem;
+        }
+        .path-arrow { color: var(--text-dim); }
+
+        .unlock-alert {
+            background: rgba(255, 62, 62, 0.1);
+            border: 1px solid var(--accent-level5);
+            padding: 1rem;
+            text-align: center;
+            margin-top: 1rem;
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 62, 62, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 62, 62, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 62, 62, 0); }
+        }
+        .access-key {
+            font-size: 2rem;
+            letter-spacing: 8px;
+            font-family: var(--font-header);
+            color: var(--accent-level5);
+            margin: 0.5rem 0;
+            text-shadow: 0 0 10px rgba(255, 62, 62, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="scanlines"></div>
+
+    <main class="console-container">
+        <header class="main-header" style="border-bottom-color: var(--accent-level5);">
+            <div class="header-content">
+                <div class="status-indicator" style="background: rgba(255, 62, 62, 0.1); color: var(--accent-level5);">
+                    <span class="pulse" style="background: var(--accent-level5); box-shadow: 0 0 10px var(--accent-level5);"></span>
+                    LEVEL 5: CRITICAL ROUTE RECOVERY
+                </div>
+                <h1 style="color: var(--accent-level5); text-shadow: 0 0 10px rgba(255, 62, 62, 0.3);">CENTRAL COMMAND <span class="dim">v1.0.5</span></h1>
+                <div class="level-badge" style="background: var(--accent-level5); color: #05060a;">LEVEL 5</div>
+                <a href="level4.html" style="color: var(--text-dim); text-decoration: none; font-size: 0.7rem; font-family: var(--font-mono); margin-left: 1rem;">[BACK_TO_LVL4]</a>
+            </div>
+        </header>
+
+        <section class="mission-brief card">
+            <div class="card-header">
+                <span class="icon" style="color: var(--accent-level5);">🛰️</span>
+                <h2>MISSION BRIEF: SHORTEST PATH OPTIMIZATION</h2>
+            </div>
+            <div class="typewriter-container">
+                <p id="mission-text">
+                    Emergency control packet detected. Immediate transmission required across the smart-grid network. 
+                    Determine the minimum-cost route between the source and destination nodes before system collapse.
+                </p>
+                <div class="lore-details">
+                    <p class="highlight" style="border-left-color: var(--accent-level5); background: rgba(255, 62, 62, 0.05);">
+                        "SOURCE: <span style="color: #00f2ff;">Z2</span> | DESTINATION: <span style="color: #ffae00;">Z6</span>. 
+                        Concatenate numerical identifiers in traversal order for the final access code."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <section class="card">
+                <div class="card-header">
+                    <span class="icon">🕸️</span>
+                    <h2>NETWORK TOPOLOGY VISUALIZER</h2>
+                </div>
+                <div class="graph-container" id="graph-container">
+                    <!-- Nodes and Edges will be generated by JS -->
+                </div>
+                <div class="path-display" id="path-display">
+                    <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim);">SELECTED ROUTE:</span>
+                    <!-- Path nodes here -->
+                </div>
+                <button id="reset-btn" class="primary-btn" style="border-color: var(--accent-level5); color: var(--accent-level5);">
+                    CLEAR ROUTE BUFFER
+                </button>
+            </section>
+
+            <section class="analysis-console card">
+                <div class="card-header">
+                    <span class="icon">⚙</span>
+                    <h2>DIJKSTRA ANALYSIS CONSOLE</h2>
+                </div>
+                <div class="console-log" id="console-log" style="height: 150px;">
+                    <div class="log-entry">Awaiting route initialization...</div>
+                </div>
+                
+                <div class="metrics-display" style="margin-bottom: 1rem;">
+                    <div class="metric" style="border-color: var(--accent-level5);">
+                        <span class="label">TRANSMISSION COST</span>
+                        <span class="value" id="path-cost" style="color: var(--accent-level5);">0</span>
+                    </div>
+                    <div class="metric" style="border-color: var(--accent-level5);">
+                        <span class="label">NODES RESOLVED</span>
+                        <span class="value" id="node-count" style="color: var(--accent-level5);">0 / 7</span>
+                    </div>
+                </div>
+
+                <div class="matrix-wrapper" style="max-height: 150px; overflow-y: auto; overflow-x: auto;">
+                    <table class="matrix-table-mini" id="dist-matrix">
+                        <!-- Matrix here -->
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <section class="card hidden" id="unlock-section">
+            <div class="unlock-alert">
+                <p style="font-family: var(--font-header); font-size: 0.7rem; letter-spacing: 2px;">CRITICAL ROUTE STABILIZED</p>
+                <div class="access-key" id="access-key">-----</div>
+                <p style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-dim);">SYSTEM UNLOCK KEY GENERATED</p>
+            </div>
+            <button class="secondary-btn" style="margin-top: 1rem; width: 100%; justify-content: center; background: linear-gradient(45deg, #ff3e3e, #7000ff);">
+                FINALIZE SYSTEM RESTORATION
+            </button>
+        </section>
+    </main>
+
+    <script src="script5.js"></script>
+</body>
+</html>

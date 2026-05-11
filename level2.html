@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station Synchronization | Level 2</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="scanlines"></div>
+
+    <main class="console-container">
+        <header class="main-header" style="border-bottom-color: var(--secondary);">
+            <div class="header-content">
+                <div class="status-indicator">
+                    <span class="pulse" style="background: var(--secondary); box-shadow: 0 0 10px var(--secondary);"></span>
+                    LEVEL 2: DEPENDENCY RESOLUTION
+                </div>
+                <h1>CENTRAL COMMAND <span class="dim">v1.0.4</span></h1>
+                <div class="level-badge" style="background: var(--secondary); color: white;">LEVEL 2</div>
+            </div>
+        </header>
+
+        <section class="mission-brief card">
+            <div class="card-header">
+                <span class="icon" style="color: var(--secondary);">▤</span>
+                <h2>MISSION BRIEF: DEPENDENCY CONSTRAINTS</h2>
+            </div>
+            <div class="typewriter-container">
+                <p id="mission-text">
+                    Station registry restored. Now we must reboot the distributed control network. 
+                    Each station relies on signals from other stations. Activating out of order 
+                    will trigger a cascade failure.
+                </p>
+                <div class="lore-details">
+                    <p class="highlight" style="border-left-color: var(--secondary); background: rgba(112, 0, 255, 0.05);">
+                        "Dependency constraints detected. Multiple control stations require prerequisite activations. Construct a valid execution sequence before system-wide synchronization can continue."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <section class="matrix-container card">
+                <div class="card-header">
+                    <span class="icon">⚀</span>
+                    <h2>DEPENDENCY MATRIX</h2>
+                </div>
+                <div class="matrix-wrapper" id="matrix-wrapper">
+                    <!-- JS will populate the matrix table here -->
+                </div>
+                <button id="resolve-btn" class="secondary-btn" style="width: 100%; margin-top: 1rem;">
+                    <span class="btn-text">RESOLVE DEPENDENCIES</span>
+                </button>
+            </section>
+
+            <section class="analysis-console card">
+                <div class="card-header">
+                    <span class="icon">⚙</span>
+                    <h2>ACTIVATION LOG</h2>
+                </div>
+                <div class="console-log" id="console-log">
+                    <div class="log-entry">Awaiting dependency resolution...</div>
+                </div>
+                <div class="metrics-display">
+                    <div class="metric">
+                        <span class="label">ACTIVE STATIONS</span>
+                        <span class="value" id="active-count">0 / 14</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">STATUS</span>
+                        <span class="value" id="resolution-status">STOCKED</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="restoration-preview card hidden" id="sequence-section">
+            <div class="card-header">
+                <span class="icon">✔</span>
+                <h2>VALID EXECUTION SEQUENCE</h2>
+            </div>
+            <div class="restoration-grid" id="sequence-grid">
+                <!-- Sorted stations will be populated here -->
+            </div>
+            <div class="next-level-container">
+                <button id="level-3-btn" class="secondary-btn hidden" style="background: linear-gradient(45deg, #00ff88, #00d4ff); box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);">
+                    <span class="btn-text">PROCEED TO LEVEL 3</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script2.js"></script>
+</body>
+</html>

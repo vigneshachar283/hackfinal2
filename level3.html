@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station Synchronization | Level 3</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="scanlines"></div>
+
+    <main class="console-container">
+        <header class="main-header" style="border-bottom-color: #00ff88;">
+            <div class="header-content">
+                <div class="status-indicator">
+                    <span class="pulse" style="background: #00ff88; box-shadow: 0 0 10px #00ff88;"></span>
+                    LEVEL 3: NETWORK RECONSTRUCTION
+                </div>
+                <h1>CENTRAL COMMAND <span class="dim">v1.0.4</span></h1>
+                <div class="level-badge" style="background: #00ff88; color: #05060a;">LEVEL 3</div>
+            </div>
+        </header>
+
+        <section class="mission-brief card">
+            <div class="card-header">
+                <span class="icon" style="color: #00ff88;">📡</span>
+                <h2>MISSION BRIEF: MINIMUM SPANNING TREE</h2>
+            </div>
+            <div class="typewriter-container">
+                <p id="mission-text">
+                    Communication pathways have collapsed. Rebuild the smart-grid backbone 
+                    while minimizing total restoration cost. Redundant cyclic pathways 
+                    must be avoided to preserve network stability.
+                </p>
+                <div class="lore-details">
+                    <p class="highlight" style="border-left-color: #00ff88; background: rgba(0, 255, 136, 0.05);">
+                        "Critical infrastructure failure detected. Only the most efficient reconstruction 
+                        plan will successfully stabilize the city's communication grid. 
+                        A value of -1 indicates no direct connection exists."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <section class="matrix-container card">
+                <div class="card-header">
+                    <span class="icon">⚄</span>
+                    <h2>WEIGHTED CONNECTIVITY MATRIX</h2>
+                </div>
+                <div class="matrix-wrapper" id="matrix-wrapper">
+                    <!-- JS will populate the weighted matrix table here -->
+                </div>
+                <button id="reconstruct-btn" class="secondary-btn" style="width: 100%; margin-top: 1rem; background: linear-gradient(45deg, #00ff88, #00d4ff); box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);">
+                    <span class="btn-text">RECONSTRUCT NETWORK</span>
+                </button>
+            </section>
+
+            <section class="analysis-console card">
+                <div class="card-header">
+                    <span class="icon">⚙</span>
+                    <h2>RECONSTRUCTION LOG</h2>
+                </div>
+                <div class="console-log" id="console-log">
+                    <div class="log-entry">Awaiting grid analysis...</div>
+                </div>
+                <div class="metrics-display">
+                    <div class="metric">
+                        <span class="label">TOTAL ENERGY COST</span>
+                        <span class="value" id="total-cost">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">GRID STATUS</span>
+                        <span class="value" id="grid-status" style="color: #00ff88;">OFFLINE</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="restoration-preview card hidden" id="path-section">
+            <div class="card-header">
+                <span class="icon">✔</span>
+                <h2>OPTIMAL RECONSTRUCTION PATH</h2>
+            </div>
+            <div class="restoration-grid" id="path-grid">
+                <!-- MST edges will be populated here -->
+            </div>
+            <div class="final-status-card">
+                <p>CITY COMMUNICATION GRID FULLY STABILIZED. WELL DONE COMMANDER.</p>
+                <div class="next-level-container" id="next-level-container" style="display: none;">
+                    <a href="level4.html" class="secondary-btn" style="text-decoration: none;">
+                        <span class="btn-text">PROCEED TO LEVEL 4</span>
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script3.js"></script>
+</body>
+</html>

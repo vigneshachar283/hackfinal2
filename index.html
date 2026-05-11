@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station Synchronization | Central Command</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="scanlines"></div>
+
+    <main class="console-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    SYSTEM STATUS: CORRUPTED
+                </div>
+                <h1>CENTRAL COMMAND <span class="dim">v1.0.4</span></h1>
+                <div class="level-badge">LEVEL 1</div>
+            </div>
+        </header>
+
+        <section class="mission-brief card">
+            <div class="card-header">
+                <span class="icon">⚠</span>
+                <h2>MISSION BRIEF: STATION ORDERING & DISORDER ANALYSIS</h2>
+            </div>
+            <div class="typewriter-container">
+                <p id="mission-text">
+                    The outer control ring of the smart city has suffered a synchronization failure. 
+                    The registry containing the city's primary control stations has become corrupted, 
+                    leaving the activation sequence completely disordered.
+                </p>
+                <div class="lore-details">
+                    <p class="highlight">"Station registry corruption detected. Signal ordering integrity has been compromised. Convert all station identifiers into numerical form and restore the correct sequence before synchronization can continue."</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <section class="registry-input card">
+                <div class="card-header">
+                    <span class="icon">⌨</span>
+                    <h2>CORRUPTED REGISTRY</h2>
+                </div>
+                <div class="registry-display" id="registry-display">
+                    <!-- IDs will be populated here -->
+                </div>
+                <button id="initiate-recovery" class="primary-btn">
+                    <span class="btn-text">INITIATE RECOVERY SEQUENCE</span>
+                    <span class="btn-glitch"></span>
+                </button>
+            </section>
+
+            <section class="analysis-console card">
+                <div class="card-header">
+                    <span class="icon">⚙</span>
+                    <h2>ANALYSIS CONSOLE</h2>
+                </div>
+                <div class="console-log" id="console-log">
+                    <div class="log-entry">Waiting for system initiation...</div>
+                </div>
+                <div class="metrics-display">
+                    <div class="metric">
+                        <span class="label">DISORDER SCORE (INVERSIONS)</span>
+                        <span class="value" id="inversion-count">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">RECOVERY STATUS</span>
+                        <span class="value" id="recovery-status">IDLE</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="restoration-preview card hidden" id="restoration-section">
+            <div class="card-header">
+                <span class="icon">✔</span>
+                <h2>SYNCHRONIZED STATION LAYOUT</h2>
+            </div>
+            <div class="restoration-grid" id="restoration-grid">
+                <!-- Sorted stations will be populated here -->
+            </div>
+            <div class="next-level-container">
+                <button id="level-2-btn" class="secondary-btn hidden">
+                    <span class="btn-text">PROCEED TO LEVEL 2</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

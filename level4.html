@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grid of Vital Energy | Level 4</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-level4: #ffae00;
+            --primary-level4: #ffae00;
+        }
+        .zone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .zone-card {
+            background: rgba(255, 174, 0, 0.05);
+            border: 1px solid rgba(255, 174, 0, 0.2);
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .zone-card:hover {
+            border-color: var(--accent-level4);
+            background: rgba(255, 174, 0, 0.1);
+        }
+        .zone-card.selected {
+            border-color: var(--accent-level4);
+            background: rgba(255, 174, 0, 0.2);
+            box-shadow: 0 0 15px rgba(255, 174, 0, 0.2);
+        }
+        .zone-card.selected::after {
+            content: "ACTIVE";
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--accent-level4);
+            font-weight: bold;
+        }
+        .zone-card .zone-id {
+            font-family: var(--font-header);
+            font-size: 1.1rem;
+            color: var(--accent-level4);
+            margin-bottom: 0.5rem;
+        }
+        .zone-card .stats {
+            display: flex;
+            gap: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .zone-card .rule {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            font-style: italic;
+            border-top: 1px solid rgba(255, 174, 0, 0.1);
+            padding-top: 0.5rem;
+        }
+        .calc-step {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 3px solid var(--accent-level4);
+            margin-bottom: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+        }
+        .calc-step .val {
+            color: var(--accent-level4);
+            font-weight: bold;
+        }
+        .unlock-card {
+            background: linear-gradient(45deg, #221a00, #443300);
+            border: 1px solid var(--accent-level4);
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 1.5rem;
+            box-shadow: 0 0 30px rgba(255, 174, 0, 0.2);
+        }
+        .unlock-card .code {
+            font-family: var(--font-header);
+            font-size: 2.5rem;
+            color: var(--accent-level4);
+            letter-spacing: 5px;
+            margin: 1rem 0;
+            text-shadow: 0 0 15px rgba(255, 174, 0, 0.5);
+        }
+        .order-indicator {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            font-size: 1.5rem;
+            opacity: 0.1;
+            color: var(--accent-level4);
+            font-weight: bold;
+        }
+        .selected .order-indicator {
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="scanlines"></div>
+
+    <main class="console-container">
+        <header class="main-header" style="border-bottom-color: var(--accent-level4);">
+            <div class="header-content">
+                <div class="status-indicator" style="background: rgba(255, 174, 0, 0.1); color: var(--accent-level4);">
+                    <span class="pulse" style="background: var(--accent-level4); box-shadow: 0 0 10px var(--accent-level4);"></span>
+                    LEVEL 4: THE GRID OF VITAL ENERGY
+                </div>
+                <h1 style="color: var(--accent-level4); text-shadow: 0 0 10px rgba(255, 174, 0, 0.3);">CENTRAL COMMAND <span class="dim">v1.0.4</span></h1>
+                <div class="level-badge" style="background: var(--accent-level4); color: #05060a;">LEVEL 4</div>
+            </div>
+        </header>
+
+        <section class="mission-brief card">
+            <div class="card-header">
+                <span class="icon" style="color: var(--accent-level4);">⚡</span>
+                <h2>MISSION BRIEF: DYNAMIC ENERGY ALLOCATION</h2>
+            </div>
+            <div class="typewriter-container">
+                <p id="mission-text">
+                    City reserves are critically low. Six zones compete for remaining power. 
+                    Synchronization effects are deterministic—maximize total survival benefit 
+                    without exceeding the 20 kWh limit. Order of activation is vital.
+                </p>
+                <div class="lore-details">
+                    <p class="highlight" style="border-left-color: var(--accent-level4); background: rgba(255, 174, 0, 0.05);">
+                        "Total Energy Available: 20 kWh. Fractional allocation forbidden. 
+                        Rule synchronization is immediate upon selection."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid-layout">
+            <section class="card">
+                <div class="card-header">
+                    <span class="icon">⚄</span>
+                    <h2>SECTOR SELECTION GRID</h2>
+                </div>
+                <div class="zone-grid" id="zone-grid">
+                    <!-- Zones will be populated here -->
+                </div>
+                <button id="reset-btn" class="primary-btn" style="border-color: var(--accent-level4); color: var(--accent-level4);">
+                    RESET GRID STATE
+                </button>
+            </section>
+
+            <section class="analysis-console card">
+                <div class="card-header">
+                    <span class="icon">⚙</span>
+                    <h2>REAL-TIME ENERGY ANALYSIS</h2>
+                </div>
+                <div class="console-log" id="console-log">
+                    <div class="log-entry">Awaiting selection sequence...</div>
+                </div>
+                <div class="metrics-display">
+                    <div class="metric" style="border-color: var(--accent-level4);">
+                        <span class="label">TOTAL ENERGY USED</span>
+                        <span class="value" id="total-energy" style="color: var(--accent-level4);">0 / 20 kWh</span>
+                    </div>
+                    <div class="metric" style="border-color: var(--accent-level4);">
+                        <span class="label">SURVIVAL BENEFIT</span>
+                        <span class="value" id="total-benefit" style="color: var(--accent-level4);">0</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="card hidden" id="verification-section">
+            <div class="card-header">
+                <span class="icon">🔍</span>
+                <h2>FINAL GRID VERIFICATION PROTOCOL</h2>
+            </div>
+            <div id="verification-steps">
+                <!-- Calc steps will be populated here -->
+            </div>
+            
+            <div class="unlock-card hidden" id="unlock-card">
+                <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);">ACCESS KEY GENERATED</p>
+                <div class="code" id="unlock-code">----GRID</div>
+                <p style="color: var(--accent-level4); font-family: var(--font-header);">NEXT CONTROL SECTOR UNLOCKED</p>
+                <div class="next-level-container" id="next-level-container" style="display: none; margin-top: 1.5rem; justify-content: center;">
+                    <a href="level5.html" class="secondary-btn" style="text-decoration: none; background: linear-gradient(45deg, #ffae00, #ff3e3e); box-shadow: 0 0 20px rgba(255, 174, 0, 0.4);">
+                        <span class="btn-text">PROCEED TO LEVEL 5</span>
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script4.js"></script>
+</body>
+</html>
